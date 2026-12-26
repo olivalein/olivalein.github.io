@@ -1,0 +1,37 @@
+title: "Oliver Inoa"
+name: "Oliver Inoa"
+tagline: "IT Infrastructure & Cybersecurity Professional"
+description: "Portfolio of Oliver Inoa — IT Infrastructure & Cybersecurity Professional combining practical IT operations, systems administration, engineering automation, and cybersecurity studies."
+baseurl: ""
+url: "https://olivalein.github.io"
+lang: "en"
+
+author:
+  name: "Oliver Inoa"
+  role: "IT Infrastructure & Cybersecurity Professional"
+  location: "Dominican Republic"
+  email: "oliveitor17@gmail.com"
+  github: "https://github.com/olivalein"
+  linkedin: "https://www.linkedin.com/in/oliverinoa/"
+  keydmin: "https://keydmin.com"
+
+# Preserve existing blog post URLs
+permalink: /blog/:title/
+
+# Markdown & syntax highlighting (GitHub Pages compatible)
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+
+exclude:
+  - vendor/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - .obsidian/
+  - README.md
+  - LICENSE
+  - promo-instagram/

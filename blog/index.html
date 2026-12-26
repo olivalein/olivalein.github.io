@@ -1,0 +1,83 @@
+---
+layout: default
+title: "Technical Blog & Lab Writeups"
+description: "Technical writeups, laboratory exercises, and cybersecurity learning notes by Oliver Inoa."
+body_class: page-blog
+---
+
+<section class="section blog-archive">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}" class="breadcrumb-link">Home</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="{{ '/' | relative_url }}#research" class="breadcrumb-link">Research &amp; Learning</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span aria-current="page">Blog</span>
+    </nav>
+
+    <header class="section-header blog-archive-header">
+      <h1 class="page-heading">Technical Blog &amp; Writeups</h1>
+      <p class="section-lead">
+        Hands-on lab writeups, defensive detection exercises, and technical notes documenting my ongoing study in systems security, infrastructure, and analysis.
+      </p>
+    </header>
+
+    {% assign all_categories = "" | split: "" %}
+    {% for post in site.posts %}
+      {% for cat in post.categories %}
+        {% unless all_categories contains cat %}
+          {% assign all_categories = all_categories | push: cat %}
+        {% endunless %}
+      {% endfor %}
+    {% endfor %}
+
+    <div class="filter-bar" role="group" aria-label="Filter articles by category" data-filter-group="blog">
+      <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All ({{ site.posts.size }})</button>
+      {% for cat in all_categories %}
+      <button type="button" class="filter-pill" data-filter="{{ cat | downcase }}" aria-pressed="false">{{ cat }}</button>
+      {% endfor %}
+    </div>
+
+    <div class="blog-grid" data-filter-grid="blog">
+      {% for post in site.posts %}
+      {% assign cat_tokens = "" %}
+      {% for cat in post.categories %}
+        {% assign lower_cat = cat | downcase %}
+        {% assign cat_tokens = cat_tokens | append: lower_cat | append: " " %}
+      {% endfor %}
+      <article class="blog-card" data-filter-item data-categories="{{ cat_tokens | strip }}">
+        <a href="{{ post.url | relative_url }}" class="blog-card-link">
+          <div class="blog-card-media">
+            {% if post.image %}
+            <img src="{{ post.image | relative_url }}" alt="{{ post.title }}" width="400" height="230" loading="lazy">
+            {% else %}
+            <div class="blog-card-placeholder" aria-hidden="true">
+              <span>Technical Note</span>
+            </div>
+            {% endif %}
+          </div>
+
+          <div class="blog-card-body">
+            <div class="blog-card-meta">
+              <div class="tag-list">
+                {% for cat in post.categories limit: 2 %}
+                <span class="tag">{{ cat }}</span>
+                {% endfor %}
+              </div>
+              <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %d, %Y" }}</time>
+            </div>
+
+            <h2 class="blog-card-title">{{ post.title }}</h2>
+
+            <p class="blog-card-desc">
+              {{ post.description | default: post.excerpt | strip_html | truncate: 130, "…" }}
+            </p>
+
+            <span class="blog-card-read">Read article</span>
+          </div>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

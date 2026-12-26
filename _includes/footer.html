@@ -1,0 +1,42 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="{{ '/' | relative_url }}" class="brand">
+        <span class="brand-name">Oliver Inoa<span class="brand-dot" aria-hidden="true">.</span></span>
+      </a>
+      <p class="footer-tagline">
+        IT Infrastructure &amp; Cybersecurity Professional focused on reliable systems operations, automation, and defensive security.
+      </p>
+    </div>
+
+    <div class="footer-columns">
+      <div class="footer-col">
+        <h2 class="footer-heading">Navigation</h2>
+        <ul class="footer-links">
+          <li><a href="{{ '/' | relative_url }}#home">Home</a></li>
+          <li><a href="{{ '/' | relative_url }}#experience">Experience</a></li>
+          <li><a href="{{ '/' | relative_url }}#projects">Projects</a></li>
+          <li><a href="{{ '/' | relative_url }}#research">Research &amp; Learning</a></li>
+          <li><a href="{{ '/' | relative_url }}#resume">Resume</a></li>
+          <li><a href="{{ '/' | relative_url }}#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Resources &amp; Profiles</h2>
+        <ul class="footer-links">
+          <li><a href="{{ '/blog/' | relative_url }}">Technical Blog</a></li>
+          <li><a href="{{ '/assets/files/Oliver-Inoa-Resume.pdf' | relative_url }}" download>Download Resume (PDF)</a></li>
+          <li><a href="{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="{{ site.author.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="{{ site.author.keydmin }}" target="_blank" rel="noopener noreferrer">KEYDMIN</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; {{ 'now' | date: '%Y' }} Oliver Inoa. Built for GitHub Pages.</p>
+    <p class="footer-meta">Dominican Republic — Open to International Opportunities</p>
+  </div>
+</footer>

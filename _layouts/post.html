@@ -1,0 +1,82 @@
+---
+layout: default
+body_class: page-post
+---
+
+{% assign words = content | number_of_words %}
+{% assign minutes = words | divided_by: 200 %}
+{% if minutes < 1 %}{% assign minutes = 1 %}{% endif %}
+
+<section class="section post-shell">
+  <div class="container container-narrow">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}#research" class="breadcrumb-link">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <span>Research &amp; Learning</span>
+      </a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="{{ '/blog/' | relative_url }}" class="breadcrumb-link">Technical Blog</a>
+    </nav>
+
+    <article class="post-article">
+      <header class="post-header">
+        {% if page.categories.size > 0 %}
+        <div class="tag-list post-tags">
+          {% for cat in page.categories %}
+          <span class="tag tag-accent">{{ cat }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <h1 class="post-title">{{ page.title }}</h1>
+
+        {% if page.description %}
+        <p class="post-lead">{{ page.description }}</p>
+        {% endif %}
+
+        <div class="post-meta">
+          <span class="post-meta-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %d, %Y" }}</time>
+          </span>
+          <span class="meta-dot" aria-hidden="true">&middot;</span>
+          <span class="post-meta-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>{{ minutes }} min read</span>
+          </span>
+          <span class="meta-dot" aria-hidden="true">&middot;</span>
+          <span class="post-meta-item">Personal Lab Note</span>
+        </div>
+      </header>
+
+      <div class="post-content prose">
+        {{ content }}
+      </div>
+
+      <footer class="post-footer">
+        <div class="post-nav">
+          {% if page.previous.url %}
+          <a href="{{ page.previous.url | relative_url }}" class="post-nav-card">
+            <span class="post-nav-label">&larr; Previous Article</span>
+            <span class="post-nav-title">{{ page.previous.title }}</span>
+          </a>
+          {% else %}
+          <div></div>
+          {% endif %}
+
+          {% if page.next.url %}
+          <a href="{{ page.next.url | relative_url }}" class="post-nav-card post-nav-next">
+            <span class="post-nav-label">Next Article &rarr;</span>
+            <span class="post-nav-title">{{ page.next.title }}</span>
+          </a>
+          {% endif %}
+        </div>
+
+        <div class="post-footer-cta">
+          <a href="{{ '/blog/' | relative_url }}" class="btn btn-secondary">All Technical Articles</a>
+          <a href="{{ '/' | relative_url }}#projects" class="btn btn-ghost">Back to Portfolio</a>
+        </div>
+      </footer>
+    </article>
+  </div>
+</section>

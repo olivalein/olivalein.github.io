@@ -1,0 +1,83 @@
+{% assign is_home = false %}
+{% if page.url == "/" or page.url == "/index.html" %}
+  {% assign is_home = true %}
+{% endif %}
+{% assign is_blog = false %}
+{% if page.url contains "/blog" %}
+  {% assign is_blog = true %}
+{% endif %}
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a href="{{ '/' | relative_url }}" class="brand" aria-label="Oliver Inoa — Home">
+      <span class="brand-text">
+        <span class="brand-name">Oliver Inoa<span class="brand-dot" aria-hidden="true">.</span></span>
+        <span class="brand-role">IT Infrastructure &amp; Security</span>
+      </span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <ul class="nav-list">
+        <li>
+          <a href="{% if is_home %}#home{% else %}{{ '/' | relative_url }}#home{% endif %}" class="nav-link{% if is_home %} active{% endif %}" data-nav-target="home">Home</a>
+        </li>
+        <li>
+          <a href="{% if is_home %}#experience{% else %}{{ '/' | relative_url }}#experience{% endif %}" class="nav-link" data-nav-target="experience">Experience</a>
+        </li>
+        <li>
+          <a href="{% if is_home %}#projects{% else %}{{ '/' | relative_url }}#projects{% endif %}" class="nav-link" data-nav-target="projects">Projects</a>
+        </li>
+        <li>
+          <a href="{% if is_home %}#research{% else %}{{ '/' | relative_url }}#research{% endif %}" class="nav-link" data-nav-target="research">Research &amp; Learning</a>
+        </li>
+        <li>
+          <a href="{% if is_home %}#resume{% else %}{{ '/' | relative_url }}#resume{% endif %}" class="nav-link" data-nav-target="resume">Resume</a>
+        </li>
+        <li>
+          <a href="{% if is_home %}#contact{% else %}{{ '/' | relative_url }}#contact{% endif %}" class="nav-link" data-nav-target="contact">Contact</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a href="{{ '/blog/' | relative_url }}" class="header-utility-link{% if is_blog %} active{% endif %}">Blog</a>
+      <a href="{{ '/assets/files/Oliver-Inoa-Resume.pdf' | relative_url }}" class="btn btn-sm btn-ghost" download>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>CV</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav" data-nav-toggle>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav-backdrop" data-nav-backdrop hidden></div>
+<aside id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" aria-hidden="true" data-mobile-nav>
+  <div class="mobile-nav-header">
+    <span class="brand-name">Navigation</span>
+    <button type="button" class="mobile-nav-close" aria-label="Close navigation menu" data-nav-close>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <ul class="mobile-nav-list">
+    <li><a href="{% if is_home %}#home{% else %}{{ '/' | relative_url }}#home{% endif %}" class="mobile-nav-link" data-mobile-link>Home</a></li>
+    <li><a href="{% if is_home %}#experience{% else %}{{ '/' | relative_url }}#experience{% endif %}" class="mobile-nav-link" data-mobile-link>Experience</a></li>
+    <li><a href="{% if is_home %}#projects{% else %}{{ '/' | relative_url }}#projects{% endif %}" class="mobile-nav-link" data-mobile-link>Projects</a></li>
+    <li><a href="{% if is_home %}#research{% else %}{{ '/' | relative_url }}#research{% endif %}" class="mobile-nav-link" data-mobile-link>Research &amp; Learning</a></li>
+    <li><a href="{% if is_home %}#resume{% else %}{{ '/' | relative_url }}#resume{% endif %}" class="mobile-nav-link" data-mobile-link>Resume</a></li>
+    <li><a href="{% if is_home %}#contact{% else %}{{ '/' | relative_url }}#contact{% endif %}" class="mobile-nav-link" data-mobile-link>Contact</a></li>
+    <li class="mobile-nav-divider"></li>
+    <li><a href="{{ '/blog/' | relative_url }}" class="mobile-nav-link{% if is_blog %} active{% endif %}" data-mobile-link>Technical Blog &amp; Writeups</a></li>
+  </ul>
+  <div class="mobile-nav-footer">
+    <a href="{{ '/assets/files/Oliver-Inoa-Resume.pdf' | relative_url }}" class="btn btn-primary btn-full" download>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>Download Resume (PDF)</span>
+    </a>
+  </div>
+</aside>

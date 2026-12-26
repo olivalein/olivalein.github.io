@@ -1,0 +1,81 @@
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+{% assign page_title = page.title | default: site.title %}
+{% if page.url == "/" %}
+  {% assign full_title = "Oliver Inoa — IT Infrastructure & Cybersecurity Professional" %}
+{% elsif page.layout == "post" %}
+  {% assign full_title = page.title | append: " | Oliver Inoa" %}
+{% else %}
+  {% assign full_title = page_title | append: " | Oliver Inoa" %}
+{% endif %}
+{% assign page_desc = page.description | default: site.description | strip_html | strip_newlines | truncate: 162, "…" %}
+{% assign canonical_url = page.url | replace: 'index.html', '' | absolute_url %}
+{% assign og_image = page.image | default: '/assets/images/og-cover.png' | absolute_url %}
+
+<title>{{ full_title }}</title>
+<meta name="description" content="{{ page_desc }}">
+<meta name="author" content="{{ site.author.name }}">
+<meta name="theme-color" content="#0B0F17">
+<link rel="canonical" href="{{ canonical_url }}">
+
+<!-- Open Graph -->
+<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{{ full_title }}">
+<meta property="og:description" content="{{ page_desc }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:image" content="{{ og_image }}">
+{% if page.layout == 'post' and page.date %}
+<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+<meta property="article:author" content="{{ site.author.name }}">
+{% endif %}
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ full_title }}">
+<meta name="twitter:description" content="{{ page_desc }}">
+<meta name="twitter:image" content="{{ og_image }}">
+
+<!-- Favicons -->
+<link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
+<link rel="shortcut icon" href="{{ '/assets/images/logo.ico' | relative_url }}" type="image/x-icon">
+
+<!-- Typography -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- Stylesheet -->
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+
+{% if page.url == "/" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Oliver Inoa",
+  "url": "{{ site.url }}",
+  "jobTitle": "IT Infrastructure & Cybersecurity Professional",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Pulinario Group"
+  },
+  "sameAs": [
+    "{{ site.author.github }}",
+    "{{ site.author.linkedin }}",
+    "{{ site.author.keydmin }}"
+  ]
+}
+</script>
+{% endif %}
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MJ98V93ZZE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MJ98V93ZZE');
+</script>
